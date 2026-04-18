@@ -1,0 +1,109 @@
+<!DOCTYPE html>													
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sim Ou Não?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main id="conteudo-principal">
+    <h1>Vamos furar couro hoje?</h1>
+    
+    <div class="botoes">
+      <button class="sim">Sim 💖</button>
+      <button class="nao">Não 😐</button>
+    </div>
+  </main>
+
+  <div id="recompensa-container">  
+      <h2>Boa escolha!</h2>
+      <h3>Agora já vai aquecendo a priquita<br>
+vendo esses dois delicia aí</h3>
+
+      <a href="Pictures/foto.png" target="_blank">
+        <img src="Pictures/foto.png" class="recompensa">
+      </a>
+
+      <p>Recompensa desbloqueada 🔓</p>
+  </div>
+
+  <script>
+    let cliques = 0;
+    let estado = 0;
+
+    const botaoNao = document.querySelector('.nao');
+    const botaoSim = document.querySelector('.sim');
+    const recompensa = document.getElementById('recompensa-container');
+    const conteudoPrincipal = document.getElementById('conteudo-principal');
+
+    function fugir(e) {
+      if (e) e.stopPropagation();
+      cliques++;
+
+      if (estado === 0 && cliques >= 5) {
+        estado = 1;
+        botaoNao.innerText = "😏 Tem certeza?";
+        botaoNao.classList.add("flutuando");
+        return;
+      }
+      else if (estado === 1 && cliques >= 8) {
+        estado = 2;
+        botaoNao.innerText = "😈 O SIM tem surpresa...";
+        return;
+      }
+      else if (estado === 2 && cliques >= 10) {
+        estado = 3;
+        botaoNao.innerText = "👀 Última chance...";
+        return;
+      }
+      else if (estado === 3 && cliques >= 12) {
+        estado = 0;
+        cliques = 0;
+        botaoNao.innerText = "Não 😅";
+        botaoNao.classList.remove("flutuando");
+        return;
+      }
+
+      const margem = 20;
+      let novaPosX, novaPosY;
+
+      if (estado >= 1) {
+        const rectSim = botaoSim.getBoundingClientRect();
+        const minX = rectSim.left - 120;
+        const maxX = rectSim.right + 120;
+        const minY = rectSim.top - 120;
+        const maxY = rectSim.bottom + 120;
+        novaPosX = Math.random() * (maxX - minX) + minX;
+        novaPosY = Math.random() * (maxY - minY) + minY;
+      } else {
+        const largura = window.innerWidth - botaoNao.offsetWidth - margem;
+        const altura = window.innerHeight - botaoNao.offsetHeight - margem;
+        novaPosX = Math.random() * largura;
+        novaPosY = Math.random() * altura;
+      }
+
+      novaPosX = Math.max(0, Math.min(novaPosX, window.innerWidth - botaoNao.offsetWidth));
+      novaPosY = Math.max(0, Math.min(novaPosY, window.innerHeight - botaoNao.offsetHeight));
+
+      botaoNao.style.position = "absolute";
+      botaoNao.style.left = novaPosX + "px";
+      botaoNao.style.top = novaPosY + "px";
+    }
+
+    botaoNao.addEventListener('click', (e) => fugir(e));
+    botaoNao.addEventListener('touchstart', (e) => {
+      e.preventDefault(); 
+      fugir(e);
+    });
+
+    botaoSim.addEventListener("click", function () {
+      conteudoPrincipal.style.display = 'none';
+      recompensa.style.display = 'flex'; 
+      window.scrollTo(0, 0);
+    });
+  </script>
+</body>
+</html>
+
